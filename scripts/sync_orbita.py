@@ -55,16 +55,16 @@ def main() -> int:
     for source_path in sorted(entries):
         raw_url = f"https://raw.githubusercontent.com/{OWNER}/{REPO}/{args.ref}/{source_path}"
         content = fetch(raw_url).decode("utf-8", errors="replace")
-        if re.search(r"(?im)^\\s*(?:OPENROUTER_API_KEY|SUPABASE_SERVICE_ROLE_KEY|GEMINI_API_KEY|CREDENTIALS_ENCRYPTION_KEY)\\s*=", content):
+        if re.search(r"(?im)^\s*(?:OPENROUTER_API_KEY|SUPABASE_SERVICE_ROLE_KEY|GEMINI_API_KEY|CREDENTIALS_ENCRYPTION_KEY)\\s*=", content):
             print(f"Skipped possible secret-bearing source: {source_path}")
             continue
         target = DEST / (source_path.replace("/", "__") + ".md")
         header = (
-            f"# Verified Orbita repository source\\n\\n"
-            f"- Repository: https://github.com/{OWNER}/{REPO}\\n"
-            f"- Ref: {args.ref}\\n- Source path: {source_path}\\n"
-            f"- Retrieved by NexusMind allowlisted sync. This is repository content, not live customer data.\\n\\n"
-            f"## Source content\\n\\n"
+            f"# Verified Orbita repository source\n\n"
+            f"- Repository: https://github.com/{OWNER}/{REPO}\n"
+            f"- Ref: {args.ref}\n- Source path: {source_path}\n"
+            f"- Retrieved by NexusMind allowlisted sync. This is repository content, not live customer data.\n\n"
+            f"## Source content\n\n"
         )
         target.write_text(header + content, encoding="utf-8")
         manifest.append({"path": source_path, "file": str(target.relative_to(ROOT))})
