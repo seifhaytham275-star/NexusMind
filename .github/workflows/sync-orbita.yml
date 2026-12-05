@@ -1,0 +1,32 @@
+name: Sync Orbita Knowledge
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 2 * * 1"
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout NexusMind
+        uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Sync allowlisted Orbita source
+        run: python scripts/sync_orbita.py --ref main
+      - name: Commit updated knowledge corpus
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add knowledge_base/orbita
+          if git diff --cached --quiet; then
+            echo "Orbita knowledge corpus is already current."
+          else
+            git commit -m "chore: sync verified Orbita knowledge"
+            git push
+          fi
