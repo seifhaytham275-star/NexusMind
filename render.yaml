@@ -9,9 +9,15 @@ services:
         value: production
       - key: APP_SECRET
         generateValue: true
-      - key: AI_PROVIDER
-        value: openrouter
-      - key: OPENROUTER_API_KEY
+      - key: DATABASE_PATH
+        value: /app/data/nexusmind.db
+      - key: MODEL_BASE_URL
         sync: false
-      - key: OPENROUTER_MODEL
-        value: openai/gpt-4o-mini
+      - key: MODEL_NAME
+        value: Qwen/Qwen3-8B
+      - key: MODEL_API_KEY
+        sync: false
+      - key: MODEL_TIMEOUT_SECONDS
+        value: "120"
+      - key: API_REQUESTS_PER_MINUTE
+        value: "60"
