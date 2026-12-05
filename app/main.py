@@ -46,6 +46,10 @@ def set_session(response: Response, user_id: int):
 
 @app.on_event("startup")
 def startup():
+    if cfg.app_env.lower() == "production" and (
+        cfg.app_secret == "dev-only-change-this-secret-before-deploying" or len(cfg.app_secret) < 32
+    ):
+        raise RuntimeError("Production requires a unique APP_SECRET of at least 32 characters.")
     init_db()
 
 @app.get("/", response_class=HTMLResponse)
