@@ -2,7 +2,8 @@ from fastapi.testclient import TestClient
 
 def test_api_key_lifecycle_and_openai_models_endpoint():
     from app.main import app
-    from app.database import connection
+    from app.database import connection, init_db
+    init_db()
     client = TestClient(app)
 
     signup = client.post("/api/auth/register", json={
