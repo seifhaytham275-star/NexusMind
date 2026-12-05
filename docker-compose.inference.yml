@@ -1,0 +1,33 @@
+# Optional self-hosted inference service. Requires Docker with NVIDIA Container Toolkit
+# and a GPU with sufficient VRAM for the selected model.
+services:
+  inference:
+    image: vllm/vllm-openai:latest
+    profiles: ["gpu"]
+    ipc: host
+    ports:
+      - "8001:8000"
+    environment:
+      - HF_HOME=/root/.cache/huggingface
+    volumes:
+      - huggingface-cache:/root/.cache/huggingface
+    command:
+      - --model
+      - Qwen/Qwen3-8B
+      - --served-model-name
+      - Qwen/Qwen3-8B
+      - --host
+      - 0.0.0.0
+      - --port
+      - "8000"
+      - --api-key
+      - ${MODEL_API_KEY:-local-dev-only}
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+volumes:
+  huggingface-cache:
