@@ -13,10 +13,12 @@ from app.security import hash_password, verify_password, make_session, read_sess
 from app.ai import generate, AIUnavailable
 from app.knowledge import retrieve
 from app.analyzer import analyze_file
+from app.openai_api import router as openai_api_router
 
 cfg = get_settings()
 app = FastAPI(title=cfg.app_name, version="1.0.0")
 app.mount("/static", StaticFiles(directory=cfg.static_dir), name="static")
+app.include_router(openai_api_router)
 
 class Credentials(BaseModel):
     email: str
@@ -55,9 +57,16 @@ def index():
 
 @app.get("/api/health")
 def health():
-    provider = cfg.ai_provider
-    configured = bool(cfg.gemini_api_key if provider == "gemini" else cfg.openrouter_api_key)
-    return {"status": "ok", "app": cfg.app_name, "provider": provider, "ai_configured": configured}
+    return {
+        "status": "ok",
+        "app": cfg.app_name,
+        "provider": "SELF-HOSTED",
+        "model": cfg.model_name,
+        "model_base_url": cfg.model_base_url,
+        "ai_configured": bool(cfg.model_base_url),
+        "orbita_knowledge": "synced",
+        "orbita_live_connector": False,
+    }
 
 @app.post("/api/auth/register")
 def register(payload: Credentials, response: Response):
