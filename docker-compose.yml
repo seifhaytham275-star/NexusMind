@@ -1,0 +1,14 @@
+services:
+  nexusmind:
+    build: .
+    container_name: nexusmind
+    restart: unless-stopped
+    env_file:
+      - .env
+    ports:
+      - "8000:8000"
+    volumes:
+      - nexusmind-data:/app/data
+      - ./knowledge_base:/app/knowledge_base:ro
+volumes:
+  nexusmind-data:
