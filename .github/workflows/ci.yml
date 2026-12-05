@@ -19,6 +19,6 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
       - name: Compile Python modules
-        run: python -m compileall -q app tests
+        run: python -m compileall -q app tests scripts
       - name: Run tests
         run: pytest -q
