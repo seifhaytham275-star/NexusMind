@@ -4,7 +4,7 @@ import re
 from collections import Counter
 from app.config import get_settings
 
-TOKEN_RE = re.compile(r"[\\w-]{2,}", re.UNICODE)
+TOKEN_RE = re.compile(r"[\w-]{2,}", re.UNICODE)
 
 def _chunks(text: str, source: str, size: int = 1800, overlap: int = 180) -> list[dict[str, str]]:
     """Split source documents into bounded, citation-preserving chunks."""
@@ -15,12 +15,12 @@ def _chunks(text: str, source: str, size: int = 1800, overlap: int = 180) -> lis
     for line in lines:
         if line.lstrip().startswith("#"):
             if buffer:
-                headings.append((current_heading, "\\n".join(buffer).strip()))
+                headings.append((current_heading, "\n".join(buffer).strip()))
                 buffer = []
             current_heading = line.lstrip("# ").strip() or "Document"
         buffer.append(line)
     if buffer:
-        headings.append((current_heading, "\\n".join(buffer).strip()))
+        headings.append((current_heading, "\n".join(buffer).strip()))
     result = []
     for heading, section in headings:
         if not section:
@@ -50,7 +50,7 @@ def retrieve(query: str, limit: int = 6) -> list[dict[str, str]]:
             text = path.read_text(encoding="utf-8")
         except (OSError, UnicodeError):
             continue
-        relative = str(path.relative_to(root)).replace("\\\\", "/")
+        relative = str(path.relative_to(root)).replace("\\", "/")
         if relative.lower() == "readme.md":
             continue
         docs.extend(_chunks(text, relative))
