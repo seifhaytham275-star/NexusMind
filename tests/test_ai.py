@@ -1,10 +1,9 @@
+import asyncio
 import httpx
-import pytest
 from app.ai import generate, AIUnavailable
 from app.config import get_settings
 
-@pytest.mark.anyio
-async def test_generate_calls_openai_compatible_local_endpoint(monkeypatch):
+def test_generate_calls_openai_compatible_local_endpoint(monkeypatch):
     cfg = get_settings()
     monkeypatch.setattr(cfg, "model_base_url", "http://model.test/v1")
     monkeypatch.setattr(cfg, "model_name", "test-model")
@@ -25,4 +24,4 @@ async def test_generate_calls_openai_compatible_local_endpoint(monkeypatch):
             super().__init__(*args, **kwargs)
 
     monkeypatch.setattr(httpx, "AsyncClient", MockClient)
-    assert await generate([{"role": "user", "content": "ping"}]) == "ready"
+    assert asyncio.run(generate([{"role": "user", "content": "ping"}])) == "ready"
