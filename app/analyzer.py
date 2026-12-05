@@ -11,7 +11,7 @@ def analyze_file(filename: str, raw: bytes) -> dict:
     if ext == ".csv":
         frame = pd.read_csv(io.BytesIO(raw))
         return _frame_summary(frame, filename)
-    if ext in {".xlsx", ".xls"}:
+    if ext == ".xlsx":
         frame = pd.read_excel(io.BytesIO(raw))
         return _frame_summary(frame, filename)
     if ext == ".json":
