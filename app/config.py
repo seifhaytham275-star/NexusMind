@@ -11,13 +11,15 @@ class Settings:
     app_env: str = os.getenv("APP_ENV", "development")
     app_secret: str = os.getenv("APP_SECRET", "dev-only-change-this-secret-before-deploying")
     database_path: Path = Path(os.getenv("DATABASE_PATH", str(ROOT / "data" / "nexusmind.db")))
-    ai_provider: str = os.getenv("AI_PROVIDER", "openrouter").lower()
-    openrouter_api_key: str = os.getenv("OPENROUTER_API_KEY", "")
-    openrouter_model: str = os.getenv("OPENROUTER_MODEL", "openai/gpt-4o-mini")
-    gemini_api_key: str = os.getenv("GEMINI_API_KEY", "")
-    gemini_model: str = os.getenv("GEMINI_MODEL", "gemini-2.0-flash")
+    model_base_url: str = os.getenv("MODEL_BASE_URL", "http://127.0.0.1:8001/v1").rstrip("/")
+    model_name: str = os.getenv("MODEL_NAME", "Qwen/Qwen3-8B")
+    model_api_key: str = os.getenv("MODEL_API_KEY", "")
+    model_timeout_seconds: float = float(os.getenv("MODEL_TIMEOUT_SECONDS", "120"))
+    model_max_tokens: int = int(os.getenv("MODEL_MAX_TOKENS", "1800"))
+    model_temperature: float = float(os.getenv("MODEL_TEMPERATURE", "0.25"))
     max_upload_mb: int = int(os.getenv("MAX_UPLOAD_MB", "15"))
     session_days: int = int(os.getenv("SESSION_DAYS", "7"))
+    api_requests_per_minute: int = int(os.getenv("API_REQUESTS_PER_MINUTE", "60"))
     knowledge_dir: Path = ROOT / "knowledge_base"
     static_dir: Path = ROOT / "app" / "static"
 
