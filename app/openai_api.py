@@ -1,11 +1,9 @@
 from __future__ import annotations
 import hashlib
-import hmac
 import json
 import secrets
 import time
 import uuid
-from datetime import datetime, timezone
 from fastapi import APIRouter, Depends, Header, HTTPException, Request
 from pydantic import BaseModel, Field
 from app.ai import generate, AIUnavailable
@@ -27,7 +25,6 @@ class ChatMessage(BaseModel):
 class ChatCompletionInput(BaseModel):
     model: str = Field(default="nexusmind-codeforge", max_length=80)
     messages: list[ChatMessage] = Field(min_length=1, max_length=24)
-    temperature: float | None = Field(default=0.25, ge=0, le=2)
     max_tokens: int | None = Field(default=1200, ge=1, le=4096)
     stream: bool = False
 
@@ -77,6 +74,8 @@ def _log_usage(key_id: str, endpoint: str, model: str, status: int = 200) -> Non
 @router.post("/api/keys")
 def create_key(payload: KeyCreate, request: Request):
     user = _session_user(request)
+    if not payload.name.strip():
+        raise HTTPException(400, "Key name cannot be empty.")
     raw = "nxm_live_" + secrets.token_urlsafe(36)
     key_id = str(uuid.uuid4())
     prefix = raw[:18]
@@ -178,5 +177,4 @@ async def chat_completions(payload: ChatCompletionInput, key: dict = Depends(_au
         "created": int(time.time()),
         "model": payload.model,
         "choices": [{"index": 0, "message": {"role": "assistant", "content": answer}, "finish_reason": "stop"}],
-        "usage": {"prompt_tokens": 0, "completion_tokens": 0, "total_tokens": 0},
     }
