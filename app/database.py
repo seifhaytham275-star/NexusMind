@@ -25,6 +25,27 @@ CREATE TABLE IF NOT EXISTS messages (
  content TEXT NOT NULL,
  created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
+CREATE TABLE IF NOT EXISTS api_keys (
+ id TEXT PRIMARY KEY,
+ user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+ name TEXT NOT NULL,
+ key_prefix TEXT NOT NULL,
+ key_hash TEXT NOT NULL UNIQUE,
+ scopes TEXT NOT NULL DEFAULT '["chat:write","models:read"]',
+ created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+ last_used_at TEXT,
+ revoked_at TEXT
+);
+CREATE INDEX IF NOT EXISTS idx_api_keys_user ON api_keys(user_id, created_at DESC);
+CREATE TABLE IF NOT EXISTS api_key_usage (
+ id INTEGER PRIMARY KEY AUTOINCREMENT,
+ api_key_id TEXT NOT NULL REFERENCES api_keys(id) ON DELETE CASCADE,
+ endpoint TEXT NOT NULL,
+ model TEXT,
+ status_code INTEGER NOT NULL,
+ created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+CREATE INDEX IF NOT EXISTS idx_api_usage_key_time ON api_key_usage(api_key_id, created_at DESC);
 CREATE INDEX IF NOT EXISTS idx_conversations_user ON conversations(user_id, updated_at DESC);
 CREATE INDEX IF NOT EXISTS idx_messages_conversation ON messages(conversation_id, id);
 """
