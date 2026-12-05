@@ -4,34 +4,41 @@ from app.config import get_settings
 class AIUnavailable(RuntimeError):
     pass
 
-async def generate(messages: list[dict[str, str]]) -> str:
+async def generate(messages: list[dict[str, str]], *, max_tokens: int | None = None) -> str:
+    """Call a self-hosted OpenAI-compatible inference server."""
     cfg = get_settings()
-    if cfg.ai_provider == "gemini":
-        if not cfg.gemini_api_key:
-            raise AIUnavailable("Gemini is not configured. Add GEMINI_API_KEY to your server environment.")
-        url = f"https://generativelanguage.googleapis.com/v1beta/models/{cfg.gemini_model}:generateContent?key={cfg.gemini_api_key}"
-        system = "\n\n".join(m["content"] for m in messages if m["role"] == "system")
-        contents = [{"role": "model" if m["role"] == "assistant" else "user", "parts": [{"text": m["content"]}]} for m in messages if m["role"] != "system"]
-        payload = {"contents": contents, "systemInstruction": {"parts": [{"text": system}]}}
-        async with httpx.AsyncClient(timeout=75) as client:
-            response = await client.post(url, json=payload)
+    if not cfg.model_base_url:
+        raise AIUnavailable("The self-hosted model endpoint is not configured.")
+    headers = {"Content-Type": "application/json"}
+    if cfg.model_api_key:
+        headers["Authorization"] = f"Bearer {cfg.model_api_key}"
+    payload = {
+        "model": cfg.model_name,
+        "messages": messages,
+        "temperature": cfg.model_temperature,
+        "max_tokens": max_tokens or cfg.model_max_tokens,
+    }
+    try:
+        async with httpx.AsyncClient(timeout=cfg.model_timeout_seconds) as client:
+            response = await client.post(
+                f"{cfg.model_base_url.rstrip('/')}/chat/completions",
+                json=payload,
+                headers=headers,
+            )
             response.raise_for_status()
             data = response.json()
-        try:
-            return data["candidates"][0]["content"]["parts"][0]["text"]
-        except (KeyError, IndexError, TypeError):
-            raise AIUnavailable("The Gemini provider returned no usable text.")
-    if cfg.ai_provider != "openrouter":
-        raise AIUnavailable("Unsupported AI_PROVIDER. Choose 'openrouter' or 'gemini'.")
-    if not cfg.openrouter_api_key:
-        raise AIUnavailable("OpenRouter is not configured. Add OPENROUTER_API_KEY to your server environment.")
-    payload = {"model": cfg.openrouter_model, "messages": messages, "temperature": 0.3}
-    headers = {"Authorization": f"Bearer {cfg.openrouter_api_key}", "Content-Type": "application/json", "HTTP-Referer": "http://localhost:8000", "X-Title": "NexusMind"}
-    async with httpx.AsyncClient(timeout=75) as client:
-        response = await client.post("https://openrouter.ai/api/v1/chat/completions", json=payload, headers=headers)
-        response.raise_for_status()
-        data = response.json()
+    except httpx.TimeoutException as exc:
+        raise AIUnavailable("The self-hosted model timed out. Check the inference server and try again.") from exc
+    except httpx.HTTPStatusError as exc:
+        raise AIUnavailable(f"The self-hosted model returned HTTP {exc.response.status_code}.") from exc
+    except httpx.HTTPError as exc:
+        raise AIUnavailable("Cannot reach the self-hosted model. Start the inference server and verify MODEL_BASE_URL.") from exc
     try:
-        return data["choices"][0]["message"]["content"]
-    except (KeyError, IndexError, TypeError):
-        raise AIUnavailable("The AI provider returned no usable text.")
+        content = data["choices"][0]["message"]["content"]
+        if isinstance(content, list):
+            content = "\n".join(part.get("text", "") for part in content if isinstance(part, dict))
+        if not isinstance(content, str) or not content.strip():
+            raise ValueError("empty model response")
+        return content.strip()
+    except (KeyError, IndexError, TypeError, ValueError) as exc:
+        raise AIUnavailable("The self-hosted model returned no usable text.") from exc
