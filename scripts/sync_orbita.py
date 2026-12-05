@@ -55,7 +55,7 @@ def main() -> int:
     for source_path in sorted(entries):
         raw_url = f"https://raw.githubusercontent.com/{OWNER}/{REPO}/{args.ref}/{source_path}"
         content = fetch(raw_url).decode("utf-8", errors="replace")
-        if re.search(r"(?im)^\s*(?:OPENROUTER_API_KEY|SUPABASE_SERVICE_ROLE_KEY|GEMINI_API_KEY|CREDENTIALS_ENCRYPTION_KEY)\\s*=", content):
+        if re.search(r"(?im)^\s*(?:OPENROUTER_API_KEY|SUPABASE_SERVICE_ROLE_KEY|GEMINI_API_KEY|CREDENTIALS_ENCRYPTION_KEY)\s*=", content):
             print(f"Skipped possible secret-bearing source: {source_path}")
             continue
         target = DEST / (source_path.replace("/", "__") + ".md")
