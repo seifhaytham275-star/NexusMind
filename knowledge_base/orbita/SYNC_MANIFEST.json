@@ -1,0 +1,146 @@
+{
+  "repository": "seifhaytham275-star/Orbita",
+  "ref": "main",
+  "files": [
+    {
+      "path": "README.md",
+      "file": "knowledge_base/orbita/README.md.md"
+    },
+    {
+      "path": "docs/ASTRO_ENTERPRISE_PHASE_1.md",
+      "file": "knowledge_base/orbita/docs__ASTRO_ENTERPRISE_PHASE_1.md.md"
+    },
+    {
+      "path": "docs/competitor-and-pricing-egypt-2026.md",
+      "file": "knowledge_base/orbita/docs__competitor-and-pricing-egypt-2026.md.md"
+    },
+    {
+      "path": "package.json",
+      "file": "knowledge_base/orbita/package.json.md"
+    },
+    {
+      "path": "src/app/api/astro/route.ts",
+      "file": "knowledge_base/orbita/src__app__api__astro__route.ts.md"
+    },
+    {
+      "path": "src/app/api/chat/route.ts",
+      "file": "knowledge_base/orbita/src__app__api__chat__route.ts.md"
+    },
+    {
+      "path": "src/app/api/settings/ai-key/route.ts",
+      "file": "knowledge_base/orbita/src__app__api__settings__ai-key__route.ts.md"
+    },
+    {
+      "path": "src/lib/ai/credentials.ts",
+      "file": "knowledge_base/orbita/src__lib__ai__credentials.ts.md"
+    },
+    {
+      "path": "src/lib/ai/provider.ts",
+      "file": "knowledge_base/orbita/src__lib__ai__provider.ts.md"
+    },
+    {
+      "path": "src/lib/ai/user-openrouter-key.ts",
+      "file": "knowledge_base/orbita/src__lib__ai__user-openrouter-key.ts.md"
+    },
+    {
+      "path": "supabase/migrations/0001_orbita_core.sql",
+      "file": "knowledge_base/orbita/supabase__migrations__0001_orbita_core.sql.md"
+    },
+    {
+      "path": "supabase/migrations/0002_company_accounts_and_trial.sql",
+      "file": "knowledge_base/orbita/supabase__migrations__0002_company_accounts_and_trial.sql.md"
+    },
+    {
+      "path": "supabase/migrations/0003_astro_agent_tasks.sql",
+      "file": "knowledge_base/orbita/supabase__migrations__0003_astro_agent_tasks.sql.md"
+    },
+    {
+      "path": "supabase/migrations/0004_business_operations_and_agent_security.sql",
+      "file": "knowledge_base/orbita/supabase__migrations__0004_business_operations_and_agent_security.sql.md"
+    },
+    {
+      "path": "supabase/migrations/0005_atomic_stock_adjustment.sql",
+      "file": "knowledge_base/orbita/supabase__migrations__0005_atomic_stock_adjustment.sql.md"
+    },
+    {
+      "path": "supabase/migrations/0006_atomic_product_creation.sql",
+      "file": "knowledge_base/orbita/supabase__migrations__0006_atomic_product_creation.sql.md"
+    },
+    {
+      "path": "supabase/migrations/0007_plans_instapay_and_server_admin.sql",
+      "file": "knowledge_base/orbita/supabase__migrations__0007_plans_instapay_and_server_admin.sql.md"
+    },
+    {
+      "path": "supabase/migrations/0008_move_rls_helpers_to_private_schema.sql",
+      "file": "knowledge_base/orbita/supabase__migrations__0008_move_rls_helpers_to_private_schema.sql.md"
+    },
+    {
+      "path": "supabase/migrations/0009_enforce_subscription_limits_at_database.sql",
+      "file": "knowledge_base/orbita/supabase__migrations__0009_enforce_subscription_limits_at_database.sql.md"
+    },
+    {
+      "path": "supabase/migrations/0010_prevent_duplicate_instapay_references.sql",
+      "file": "knowledge_base/orbita/supabase__migrations__0010_prevent_duplicate_instapay_references.sql.md"
+    },
+    {
+      "path": "supabase/migrations/0011_optimize_rls_policies_and_indexes.sql",
+      "file": "knowledge_base/orbita/supabase__migrations__0011_optimize_rls_policies_and_indexes.sql.md"
+    },
+    {
+      "path": "supabase/migrations/0012_fix_payment_review_enum_cast.sql",
+      "file": "knowledge_base/orbita/supabase__migrations__0012_fix_payment_review_enum_cast.sql.md"
+    },
+    {
+      "path": "supabase/migrations/0013_fix_subscription_protection_after_private_schema_move.sql",
+      "file": "knowledge_base/orbita/supabase__migrations__0013_fix_subscription_protection_after_private_schema_move.sql.md"
+    },
+    {
+      "path": "supabase/migrations/0015_plans_free_pro_max_business.sql",
+      "file": "knowledge_base/orbita/supabase__migrations__0015_plans_free_pro_max_business.sql.md"
+    },
+    {
+      "path": "supabase/migrations/0016_restrict_profile_email_trigger_execute.sql",
+      "file": "knowledge_base/orbita/supabase__migrations__0016_restrict_profile_email_trigger_execute.sql.md"
+    },
+    {
+      "path": "supabase/migrations/0017_fix_atomic_stock_adjustment_private_helper.sql",
+      "file": "knowledge_base/orbita/supabase__migrations__0017_fix_atomic_stock_adjustment_private_helper.sql.md"
+    },
+    {
+      "path": "supabase/migrations/0018_validate_instapay_payment_currency.sql",
+      "file": "knowledge_base/orbita/supabase__migrations__0018_validate_instapay_payment_currency.sql.md"
+    },
+    {
+      "path": "supabase/migrations/0019_track_stock_movements_and_fix_product_creation.sql",
+      "file": "knowledge_base/orbita/supabase__migrations__0019_track_stock_movements_and_fix_product_creation.sql.md"
+    },
+    {
+      "path": "supabase/migrations/0020_admin_subscription_activation.sql",
+      "file": "knowledge_base/orbita/supabase__migrations__0020_admin_subscription_activation.sql.md"
+    },
+    {
+      "path": "supabase/migrations/0021_subscription_bot_reporting.sql",
+      "file": "knowledge_base/orbita/supabase__migrations__0021_subscription_bot_reporting.sql.md"
+    },
+    {
+      "path": "supabase/migrations/0022_robust_admin_rpc_role_check.sql",
+      "file": "knowledge_base/orbita/supabase__migrations__0022_robust_admin_rpc_role_check.sql.md"
+    },
+    {
+      "path": "supabase/migrations/0023_user_gemini_api_credentials.sql",
+      "file": "knowledge_base/orbita/supabase__migrations__0023_user_gemini_api_credentials.sql.md"
+    },
+    {
+      "path": "supabase/migrations/0024_plan_agent_studio_features.sql",
+      "file": "knowledge_base/orbita/supabase__migrations__0024_plan_agent_studio_features.sql.md"
+    },
+    {
+      "path": "supabase/migrations/0025_finalize_plan_entitlements.sql",
+      "file": "knowledge_base/orbita/supabase__migrations__0025_finalize_plan_entitlements.sql.md"
+    },
+    {
+      "path": "supabase/migrations/0026_user_owned_openrouter_keys.sql",
+      "file": "knowledge_base/orbita/supabase__migrations__0026_user_owned_openrouter_keys.sql.md"
+    }
+  ]
+}
